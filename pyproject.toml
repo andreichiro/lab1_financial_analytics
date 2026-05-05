@@ -1,0 +1,50 @@
+[project]
+name = "lab1"
+version = "0.1.0"
+description = "Lab 1 - Financial Analytics: SARIMA pipeline em IBC-Br (BCB SGS)"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "python-bcb>=0.3.6",
+    "scipy>=1.11",
+    "seaborn>=0.13",
+    "statsforecast>=2.0.1",
+    "statsmodels>=0.14",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# F = pyflakes (undefined names, unused vars), B = bugbear (mutable default args,
+# zip sem strict, etc.), UP = pyupgrade (sintaxe moderna). Esse subset pega bugs
+# reais como o "string aberta" do P0 sem ficar reclamando da formatação dos
+# comentários didáticos.
+select = ["F", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Variáveis ASCII upper-case (P, D, Q) são notação canônica de SARIMA — ignorar N806.
+"lab1_timeseries_stuff.py" = ["N806"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+# Bibliotecas científicas frequentemente não têm stubs completos; relaxa nelas
+# em vez de espalhar `# type: ignore` pelo código.
+[[tool.mypy.overrides]]
+module = [
+    "bcb.*",
+    "statsforecast.*",
+    "statsmodels.*",
+    "seaborn.*",
+]
+ignore_missing_imports = true
