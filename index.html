@@ -1,122 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 1 — SARIMA do varejo (PMC) — São Paulo</title>
-<style>
-:root {
-  --insper-red: #E50505;
-  --insper-laranja: #F89D49;
-  --insper-creme: #FFCFA2;
-  --insper-preto: #000000;
-  --bg: #fafafa;
-  --fg: #1a1a1a;
-  --muted: #555;
-  --card: #ffffff;
-  --border: #e2e2e2;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--fg);
-  background: var(--bg);
-}
-.container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 32px 24px 80px;
-}
-header {
-  border-bottom: 4px solid var(--insper-red);
-  margin-bottom: 28px;
-  padding-bottom: 12px;
-}
-h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; }
-h1 small { font-weight: 400; color: var(--muted); display: block; font-size: 16px; margin-top: 4px; }
-h2 {
-  margin-top: 48px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--insper-laranja);
-  font-size: 22px;
-}
-h3 { margin-top: 32px; font-size: 18px; color: var(--insper-red); }
-p { margin: 0 0 12px; }
-code { background: #f1f1f1; padding: 1px 6px; border-radius: 3px; font-size: 0.92em; }
-em { color: #333; }
-strong { color: #000; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0 16px;
-  font-size: 14px;
-}
-th, td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-th { background: #f1f1f1; font-weight: 600; }
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
-  margin: 18px 0;
-}
-.kpi {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--insper-red);
-  padding: 10px 14px;
-  border-radius: 4px;
-}
-.kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-.kpi .value { font-size: 20px; font-weight: 600; }
-.q {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 18px 22px;
-  margin: 18px 0 28px;
-}
-.q .pergunta {
-  font-weight: 600;
-  font-size: 17px;
-  margin-bottom: 10px;
-  color: var(--insper-red);
-}
-.charts {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: 1fr;
-  margin: 16px 0 24px;
-}
-.charts.duas { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
-figure.chart {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px;
-  overflow: hidden;
-}
-figure.chart img { width: 100%; height: auto; display: block; }
-figure.chart figcaption {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 6px 4px 0;
-  text-align: center;
-}
-footer {
-  margin-top: 64px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--muted);
-}
-</style>
+<link rel="stylesheet" href="assets/lab1.css">
 </head>
 <body>
-<div class="container">
+<main>
+<div id="lab1-report">
 
 <header>
   <h1>Lab 1 — Financial Analytics
@@ -141,17 +33,17 @@ footer {
   <h2>2. Análise descritiva (linha, ACF, PACF)</h2>
   <div class="charts">
     <figure class="chart">
-  <img src="figs/pmc_sp_02a_serie.png" alt="PMC SP nível" loading="lazy">
+  <img src="figs/pmc_sao_paulo_02a_serie.png" alt="PMC nível" loading="lazy">
   <figcaption>Série bruta (nível). Tendência crescente clara, com vales em 2009 e 2015–16 e quebra forte em 2020 (Covid).</figcaption>
 </figure>
   </div>
   <div class="charts duas">
     <figure class="chart">
-  <img src="figs/pmc_sp_02b_acf.png" alt="ACF nível" loading="lazy">
+  <img src="figs/pmc_sao_paulo_02b_acf.png" alt="ACF nível" loading="lazy">
   <figcaption>ACF do nível: decaimento muito lento + picos a cada 12 lags = raiz unitária + sazonalidade anual.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_02c_pacf.png" alt="PACF nível" loading="lazy">
+  <img src="figs/pmc_sao_paulo_02c_pacf.png" alt="PACF nível" loading="lazy">
   <figcaption>PACF do nível: spike enorme em lag 1 e quase nada depois — assinatura clássica de não-estacionariedade.</figcaption>
 </figure>
   </div>
@@ -161,19 +53,19 @@ footer {
   <h2>3. Decomposição STL</h2>
   <div class="charts duas">
     <figure class="chart">
-  <img src="figs/pmc_sp_03a_stl_obs.png" alt="STL observado" loading="lazy">
+  <img src="figs/pmc_sao_paulo_03a_stl_obs.png" alt="STL observado" loading="lazy">
   <figcaption>Componente 'observado' do STL — a série original repetida pra comparar com os 3 componentes abaixo.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_03b_stl_trend.png" alt="STL tendência" loading="lazy">
+  <img src="figs/pmc_sao_paulo_03b_stl_trend.png" alt="STL tendência" loading="lazy">
   <figcaption>Tendência: alta firme até 2014, queda em 2015–16 (recessão), recuperação, choque de 2020 e nova subida.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_03c_stl_seas.png" alt="STL sazonalidade" loading="lazy">
+  <img src="figs/pmc_sao_paulo_03c_stl_seas.png" alt="STL sazonalidade" loading="lazy">
   <figcaption>Sazonalidade (período = 12): pico claro em dezembro, vale em fev — efeito Natal/Carnaval.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_03d_stl_resid.png" alt="STL resíduo" loading="lazy">
+  <img src="figs/pmc_sao_paulo_03d_stl_resid.png" alt="STL resíduo" loading="lazy">
   <figcaption>Resíduo do STL: parece ruído com outliers nos meses de crise (2009, 2020).</figcaption>
 </figure>
   </div>
@@ -183,15 +75,15 @@ footer {
   <h2>4. Diferenciação</h2>
   <div class="charts">
     <figure class="chart">
-  <img src="figs/pmc_sp_04a_diff_reg.png" alt="1a diferença regular" loading="lazy">
+  <img src="figs/pmc_sao_paulo_04a_diff_reg.png" alt="1a diferença regular" loading="lazy">
   <figcaption>Δ Yₜ — remove tendência. Ainda dá pra ver ondas de 12 meses (sazonalidade não tratada).</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_04b_diff_seas.png" alt="1a diferença sazonal" loading="lazy">
+  <img src="figs/pmc_sao_paulo_04b_diff_seas.png" alt="1a diferença sazonal" loading="lazy">
   <figcaption>Δ₁₂ Yₜ — remove sazonalidade. Sobra deriva/tendência de longo prazo.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_04c_diff_reg_seas.png" alt="Diferença regular + sazonal" loading="lazy">
+  <img src="figs/pmc_sao_paulo_04c_diff_reg_seas.png" alt="Diferença regular + sazonal" loading="lazy">
   <figcaption>Δ Δ₁₂ Yₜ — remove os dois. Oscila em torno de zero com amplitude estável; estacionária.</figcaption>
 </figure>
   </div>
@@ -218,11 +110,11 @@ footer {
   <h3>ACF / PACF da série diferenciada (Δ Δ₁₂ Yₜ)</h3>
   <div class="charts duas">
     <figure class="chart">
-  <img src="figs/pmc_sp_06a_acf_diff.png" alt="ACF diferenciada" loading="lazy">
+  <img src="figs/pmc_sao_paulo_06a_acf_diff.png" alt="ACF diferenciada" loading="lazy">
   <figcaption>ACF da série já estacionária — usa pra escolher q e Q (componentes MA).</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_06b_pacf_diff.png" alt="PACF diferenciada" loading="lazy">
+  <img src="figs/pmc_sao_paulo_06b_pacf_diff.png" alt="PACF diferenciada" loading="lazy">
   <figcaption>PACF da série já estacionária — usa pra escolher p e P (componentes AR).</figcaption>
 </figure>
   </div>
@@ -243,19 +135,19 @@ footer {
   <h2>7. Diagnóstico dos resíduos</h2>
   <div class="charts duas">
     <figure class="chart">
-  <img src="figs/pmc_sp_07a_residuos_tempo.png" alt="Resíduos no tempo" loading="lazy">
+  <img src="figs/pmc_sao_paulo_07a_residuos_tempo.png" alt="Resíduos no tempo" loading="lazy">
   <figcaption>Resíduos no tempo — oscilam em torno de zero; outliers visíveis nas crises.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_07b_residuos_hist.png" alt="Histograma resíduos" loading="lazy">
+  <img src="figs/pmc_sao_paulo_07b_residuos_hist.png" alt="Histograma resíduos" loading="lazy">
   <figcaption>Histograma vs. normal — caudas pesadas e leve assimetria à esquerda.</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_07c_residuos_qq.png" alt="Q-Q plot" loading="lazy">
+  <img src="figs/pmc_sao_paulo_07c_residuos_qq.png" alt="Q-Q plot" loading="lazy">
   <figcaption>Q-Q plot — extremos saem da diagonal (S clássico, caudas pesadas).</figcaption>
 </figure>
     <figure class="chart">
-  <img src="figs/pmc_sp_07d_residuos_acf.png" alt="ACF resíduos" loading="lazy">
+  <img src="figs/pmc_sao_paulo_07d_residuos_acf.png" alt="ACF resíduos" loading="lazy">
   <figcaption>ACF dos resíduos — todas as barras dentro da banda 95%, sem padrão sazonal.</figcaption>
 </figure>
   </div>
@@ -275,7 +167,7 @@ footer {
   <h2>8. Forecast 24 meses (IC 80% e 95%)</h2>
   <div class="charts">
     <figure class="chart">
-  <img src="figs/pmc_sp_08_forecast_24m.png" alt="Forecast 24 meses" loading="lazy">
+  <img src="figs/pmc_sao_paulo_08_forecast_24m.png" alt="Forecast 24 meses" loading="lazy">
   <figcaption>Previsão SARIMA 24 meses à frente, com IC 80% (faixa mais escura) e IC 95% (faixa mais clara).</figcaption>
 </figure>
   </div>
@@ -357,10 +249,15 @@ footer {
 </section>
 
 <footer>
-  <p>Lab 1 — Financial Analytics · Insper · André Katsurada · gerado a partir de
-    <code>pmc_uf_analysis.py</code> (statsforecast.AutoARIMA + statsmodels.SARIMAX).</p>
+  <p>Lab 1 — Financial Analytics · Insper · André Katsurada. Conteúdo derivado de
+    <code>relatorio_dados.json</code> (pipeline <code>pmc_uf_analysis.py</code>,
+    statsforecast.AutoARIMA + statsmodels.SARIMAX). Renderização: Quarto
+    (<code>quarto render index.qmd</code>) ou arquivo estático
+    (<code>uv run python report_from_json.py</code>).</p>
 </footer>
 
 </div>
+
+</main>
 </body>
 </html>

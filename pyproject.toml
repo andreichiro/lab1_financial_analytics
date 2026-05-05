@@ -1,16 +1,24 @@
 [project]
 name = "lab1"
 version = "0.1.0"
-description = "Lab 1 - Financial Analytics: SARIMA pipeline em IBC-Br (BCB SGS)"
+description = "Lab 1 - Financial Analytics: SARIMA pipeline para volume PMC/IBGE por UF"
 requires-python = ">=3.11"
 dependencies = [
     "matplotlib>=3.7",
     "pandas>=2.0",
-    "python-bcb>=0.3.6",
     "scipy>=1.11",
     "seaborn>=0.13",
     "statsforecast>=2.0.1",
     "statsmodels>=0.14",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.8",
+    "ruff>=0.4",
+    # engine Jupyter para `quarto render index.qmd` (chunk Python executável)
+    "ipykernel>=6.29",
+    "ipython>=8.24",
 ]
 
 [tool.ruff]
@@ -26,7 +34,7 @@ select = ["F", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 # Variáveis ASCII upper-case (P, D, Q) são notação canônica de SARIMA — ignorar N806.
-"lab1_timeseries_stuff.py" = ["N806"]
+"pmc_uf_analysis.py" = ["N806"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -40,11 +48,15 @@ warn_redundant_casts = true
 warn_unreachable = true
 # Bibliotecas científicas frequentemente não têm stubs completos; relaxa nelas
 # em vez de espalhar `# type: ignore` pelo código.
+# Nota: pandas-stubs existe mas em modo strict gera centenas de falsos positivos
+# por causa do design loose da API do pandas (todo método retorna union enorme).
+# Pra um script de pipeline analítico, ignorar é + pragmático que casts em massa.
 [[tool.mypy.overrides]]
 module = [
-    "bcb.*",
+    "pandas.*",
+    "scipy.*",
+    "seaborn.*",
     "statsforecast.*",
     "statsmodels.*",
-    "seaborn.*",
 ]
 ignore_missing_imports = true

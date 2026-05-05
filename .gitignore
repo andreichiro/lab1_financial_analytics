@@ -1,5 +1,10 @@
+# uv / venv
 .venv/
 __pycache__/
 *.pyc
-.ruff_cache/
-.DS_Store
+
+# Quarto (cache local; não versionar)
+.quarto/
+
+# PNGs gerados pelo pipeline ficam versionados para o relatório/GitHub Pages
+# (pastas relativas tipo figs/foo.png são referenciadas em index.html).

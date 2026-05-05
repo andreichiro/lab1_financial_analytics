@@ -1,0 +1,43 @@
+---
+# Documento reprodutível — conteúdo dinâmico vem do relatorio_dados.json (chunk Python)
+title: "Lab 1 — PMC / SARIMA"
+subtitle: "Relatório a partir de relatorio_dados.json · CSS assets/lab1.css"
+author: André Katsurada
+lang: pt
+date-format: iso
+
+jupyter: python3
+
+execute:
+  echo: false
+  warning: false
+
+format:
+  html:
+    theme: none
+    toc: false
+    anchor-sections: false
+    number-sections: false
+    title-block: false
+    embed-resources: false
+    css:
+      - assets/lab1.css
+    include-in-header:
+      - partials/head-note.html
+    include-after-body:
+      - partials/after-body-note.html
+---
+
+```{python}
+#| echo: false
+from pathlib import Path
+
+from IPython.display import HTML, display
+
+from report_from_json import html_report_fragment
+
+here = Path.cwd().resolve()
+frag = html_report_fragment(here / "relatorio_dados.json")
+
+display(HTML(frag))
+```

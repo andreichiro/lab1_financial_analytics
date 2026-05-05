@@ -1,5 +1,6 @@
 {
   "uf": "São Paulo",
+  "prefix": "pmc_sao_paulo",
   "n_obs": 266,
   "periodo": {
     "inicio": "2004-01",

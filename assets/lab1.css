@@ -1,0 +1,194 @@
+/* Lab 1 — relatório PMC (Insper). Escopo fechado em #lab1-report (root do fragmento em index.qmd). */
+:root {
+  --lab1-insper-red: #e50505;
+  --lab1-insper-laranja: #f89d49;
+  --lab1-insper-creme: #ffcfa2;
+  --lab1-insper-preto: #000000;
+  --lab1-bg: #fafafa;
+  --lab1-fg: #1a1a1a;
+  --lab1-muted: #555;
+  --lab1-card: #ffffff;
+  --lab1-border: #e2e2e2;
+}
+
+main,
+body {
+  background: var(--lab1-bg);
+  margin: 0;
+}
+
+main {
+  flex: 1;
+}
+
+body {
+  color: var(--lab1-fg);
+  font-family:
+    -apple-system,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#lab1-report {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+#lab1-report header {
+  border-bottom: 4px solid var(--lab1-insper-red);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+}
+
+#lab1-report h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+#lab1-report h1 small {
+  font-weight: 400;
+  color: var(--lab1-muted);
+  display: block;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+#lab1-report h2 {
+  margin-top: 48px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--lab1-insper-laranja);
+  font-size: 22px;
+}
+
+#lab1-report h3 {
+  margin-top: 32px;
+  font-size: 18px;
+  color: var(--lab1-insper-red);
+}
+
+#lab1-report p {
+  margin: 0 0 12px;
+}
+
+#lab1-report code {
+  background: #f1f1f1;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+
+#lab1-report em {
+  color: #333;
+}
+
+#lab1-report strong {
+  color: #000;
+}
+
+#lab1-report table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 14px;
+}
+
+#lab1-report th,
+#lab1-report td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--lab1-border);
+  text-align: left;
+}
+
+#lab1-report th {
+  background: #f1f1f1;
+  font-weight: 600;
+}
+
+#lab1-report .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+#lab1-report .kpi {
+  background: var(--lab1-card);
+  border: 1px solid var(--lab1-border);
+  border-left: 4px solid var(--lab1-insper-red);
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+#lab1-report .kpi .label {
+  font-size: 12px;
+  color: var(--lab1-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+#lab1-report .kpi .value {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#lab1-report .q {
+  background: var(--lab1-card);
+  border: 1px solid var(--lab1-border);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin: 18px 0 28px;
+}
+
+#lab1-report .q .pergunta {
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: var(--lab1-insper-red);
+}
+
+#lab1-report .charts {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin: 16px 0 24px;
+}
+
+#lab1-report .charts.duas {
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+}
+
+#lab1-report figure.chart {
+  margin: 0;
+  background: var(--lab1-card);
+  border: 1px solid var(--lab1-border);
+  border-radius: 6px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+#lab1-report figure.chart img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#lab1-report figure.chart figcaption {
+  font-size: 13px;
+  color: var(--lab1-muted);
+  padding: 6px 4px 0;
+  text-align: center;
+}
+
+#lab1-report footer {
+  margin-top: 64px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lab1-border);
+  font-size: 13px;
+  color: var(--lab1-muted);
+}

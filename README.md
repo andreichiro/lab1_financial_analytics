@@ -8,23 +8,28 @@ Pipeline SARIMA do volume do varejo (PMC/IBGE) para uma UF.
 
 ## Conteúdo
 
-- `index.html` — relatório com respostas e charts embedados (servido via GitHub Pages).
 - `pmc_uf_analysis.py` — pipeline completo: leitura → análise descritiva → testes →
-  AutoARIMA → diagnóstico → forecast 24m com IC 80% e 95%.
-- `gerar_index_html.py` — gera o `index.html` a partir do `relatorio_dados.json`.
-- `lab1_timeseries_stuff.py` — pipeline Box-Jenkins manual sobre o IBC-Br (estudo
-  paralelo, mesmo aluno, mesma metodologia).
-- `figs/` — charts gerados pelo pipeline (PNG).
+  AutoARIMA → diagnóstico → forecast 24m com IC 80% e 95%; grava `relatorio_dados.json` + PNGs em `figs/`.
+- `index.qmd` — fonte Quarto do relatório (YAML + CSS + partials HTML + chunk Python).
+- `report_from_json.py` — gera só o fragmento HTML a partir do JSON (`html_report_fragment`); o Quarto chama-no a partir do chunk em `index.qmd`.
+- `assets/lab1.css` — tema Insper (mesmo visual do relatório anterior).
+- `partials/` — fragmentos opcionais injetados no `<head>` / após `<body>` (Quarto).
+- `index.html` — gerado por `quarto render index.qmd` (commit à parte se usar GitHub Pages).
+- `figs/` — charts gerados pelo pipeline (PNG), **versionadas no git** para o site em GitHub Pages.
 - `pmc_volume_uf.csv` — dados de entrada (snapshot do release oficial).
-- `relatorio_dados.json` — números do fit (consumido pelo gerador de HTML).
-- `pyproject.toml` / `uv.lock` — dependências (use `uv sync`).
+- `relatorio_dados.json` — números do fit (consumido pelo relatório).
+
+## Dependências CLI
+
+É obrigatório ter [Quarto instalado](https://quarto.org/docs/get-started/) (`quarto render`). O engine Jupyter usa o ambiente criado pelo `uv`; em `dependency-groups.dev` estão `ipykernel` e `ipython`.
 
 ## Reproduzir
 
 ```bash
-uv sync
-uv run python pmc_uf_analysis.py     # roda o pipeline e gera as figs + JSON
-uv run python gerar_index_html.py    # regenera index.html a partir do JSON
+cd financial_analytics/Lab1
+uv sync --group dev
+uv run python pmc_uf_analysis.py   # JSON + charts
+quarto render index.qmd            # index.html ao lado do .qmd
 ```
 
 Para rodar com outra UF, edite a constante `UF_ESCOLHIDA` no topo de
